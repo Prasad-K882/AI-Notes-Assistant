@@ -1,0 +1,166 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* ---------- Base ---------- */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  @apply bg-base-200 text-base-content;
+}
+
+/* ---------- Auth page ---------- */
+.auth {
+  @apply flex min-h-screen items-center justify-center p-4;
+}
+.auth form {
+  @apply flex w-full max-w-sm flex-col gap-3 rounded-xl bg-base-100 p-6 shadow-lg;
+}
+.auth h2 {
+  @apply text-xl font-semibold;
+}
+.auth input {
+  @apply input w-full;
+}
+.auth button {
+  @apply btn btn-primary w-full;
+}
+.auth form p {
+  @apply text-center text-sm;
+}
+.auth a {
+  @apply link link-primary;
+}
+.error {
+  @apply text-sm text-error;
+}
+
+/* ---------- Dashboard layout ---------- */
+.dashboard {
+  @apply flex h-screen flex-col;
+}
+.dashboard header {
+  @apply flex items-center justify-between bg-base-100 px-5 py-3 shadow-sm;
+}
+.dashboard header h1 {
+  @apply text-lg font-semibold;
+}
+.dashboard header button {
+  @apply btn btn-sm btn-outline;
+}
+.dashboard main {
+  @apply flex min-h-0 flex-1;
+}
+
+/* ---------- Notes sidebar ---------- */
+.sidebar {
+  @apply w-72 shrink-0 overflow-y-auto border-r border-base-300 bg-base-100 p-4;
+}
+.sidebar h3 {
+  @apply mb-3 text-base font-semibold;
+}
+.sidebar > p {
+  @apply text-sm opacity-60;
+}
+
+/* ---------- Add-note form ---------- */
+.note-form {
+  @apply mb-4 flex flex-col gap-2 rounded-xl border border-base-300 p-3;
+}
+.note-form input {
+  @apply input input-sm w-full;
+}
+.note-form textarea {
+  @apply textarea textarea-sm min-h-20 w-full;
+}
+.note-form button {
+  @apply btn btn-sm btn-primary;
+}
+
+/* ---------- Note cards ---------- */
+.note {
+  @apply mb-3 rounded-xl border border-base-300 p-3;
+}
+.note strong {
+  @apply block;
+}
+.note p {
+  @apply mb-2 mt-1 text-sm opacity-70;
+}
+.note-actions {
+  @apply flex gap-2;
+}
+.note .edit-btn {
+  @apply btn btn-xs btn-outline;
+}
+.note .delete-btn {
+  @apply btn btn-xs btn-error btn-outline;
+}
+.note .save-btn {
+  @apply btn btn-xs btn-primary;
+}
+.note .cancel-btn {
+  @apply btn btn-xs btn-ghost;
+}
+.note-edit {
+  @apply flex flex-col gap-2;
+}
+.note-edit input {
+  @apply input input-sm w-full;
+}
+.note-edit textarea {
+  @apply textarea textarea-sm min-h-20 w-full;
+}
+
+/* ---------- Chat ---------- */
+/* daisyUI also has a ".chat" class, so reset it to a plain flex column */
+.chat {
+  @apply flex min-w-0 flex-1 flex-col p-0;
+  column-gap: 0;
+}
+.messages {
+  @apply flex flex-1 flex-col gap-3 overflow-y-auto p-4;
+}
+.msg {
+  @apply max-w-[75%] rounded-2xl px-4 py-2 text-sm;
+}
+.msg p {
+  @apply m-0 whitespace-pre-wrap;
+}
+.msg.user {
+  @apply self-end bg-primary text-primary-content;
+}
+.msg.assistant {
+  @apply self-start bg-base-100 shadow-sm;
+}
+.actions {
+  @apply mb-1 flex flex-wrap gap-1;
+}
+.actions .badge {
+  @apply badge-info badge-sm;
+}
+.chat-input {
+  @apply flex gap-2 border-t border-base-300 bg-base-100 p-3;
+}
+.chat-input input {
+  @apply input flex-1;
+}
+.chat-input button {
+  @apply btn btn-primary;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 768px) {
+  .dashboard main {
+    @apply flex-col;
+  }
+  .sidebar {
+    @apply max-h-44 w-full border-b border-r-0;
+  }
+  .msg {
+    @apply max-w-[90%];
+  }
+}
