@@ -2,15 +2,6 @@
 
 A full-stack notes app you can use in two ways: a regular interface (forms and buttons) or plain English in a chat. Behind the chat is an **LLM agent with tool calling** that creates, searches, reads, updates, and deletes your notes in MySQL.
 
-## Demo
-
-<!-- Replace with your own GIF or video -->
-![Demo](docs/demo.gif)
-
-| Dashboard | Chat with tool badges |
-|---|---|
-| ![Dashboard](docs/dashboard.png) | ![Chat](docs/chat.png) |
-
 ## Features
 
 - **Two ways to do everything:** create, edit, and delete notes from the UI, or ask the AI to do it
@@ -76,7 +67,7 @@ sequenceDiagram
 
 ## Database schema
 
-Tables: `users`, `notes`, `tags`, `note_tags` (many-to-many), `conversations`, `messages`, `agent_actions`. Foreign keys use `ON DELETE CASCADE`. The full SQL is in [`server/schema.sql`](server/schema.sql).
+Tables: `users`, `notes`, `tags`, `note_tags` (many-to-many), `conversations`, `messages`, `agent_actions`. Foreign keys use `ON DELETE CASCADE`. 
 
 ## API reference
 
@@ -190,14 +181,6 @@ Open the URL Vite prints (usually http://localhost:5173), register, and try: *"S
 | `FRONTEND_URL` | server | Allowed CORS origin in production |
 | `VITE_API_URL` | client | Backend base URL (baked in at build time) |
 
-## Deployment
-
-The project currently runs locally. It is set up to deploy on free tiers:
-
-- **Database:** Aiven free MySQL. Run `server/schema.sql` on it and set `DB_SSL=true`.
-- **Backend:** Render web service with root directory `server`, build `npm install`, start `npm start`. Add the environment variables above.
-- **Frontend:** Vercel with root directory `client`. Set `VITE_API_URL` to the Render URL plus `/api`. `client/vercel.json` rewrites all routes to `index.html` so React Router works on refresh.
-
 ## Security notes and limitations
 
 - Runs locally only for now; it has not been deployed.
@@ -207,15 +190,3 @@ The project currently runs locally. It is set up to deploy on free tiers:
 - Note contents are passed back to the model, so a note containing hostile instructions is a prompt-injection risk. Damage is limited to the user's own notes because every tool is scoped to their ID.
 - There is no rate limiting or automated test suite yet.
 
-## Roadmap
-
-- Agent eval suite: scripted scenarios with a measured pass rate
-- Semantic search over notes using embeddings
-- Tags and a search box in the UI
-- Streaming responses
-- Voice input
-- Rate limiting, input validation, and automated tests
-
-## Author
-
-**YOUR NAME** - [LinkedIn](https://linkedin.com/in/YOUR_PROFILE) - [GitHub](https://github.com/YOUR_USERNAME)
